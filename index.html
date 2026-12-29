@@ -212,54 +212,58 @@
     <!-- ========================================== -->
     <!-- 盤面エディタモーダル -->
     <!-- ========================================== -->
-    <div id="modal-setup" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-darkpanel rounded-2xl p-4 w-full max-w-sm border border-gray-600 shadow-2xl flex flex-col max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-2">
-                <h3 class="text-sm font-bold text-gray-200">🧩 盤面エディタ</h3>
-                <button onclick="closeSetupModal()" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
-            </div>
-            
-            <!-- ドラッグ＆ドロップ用ボード -->
-            <div id="setup-board" class="w-full aspect-square border border-gray-700 mx-auto rounded overflow-hidden"></div>
-            
-            <div class="mt-3 space-y-2 overflow-y-auto pr-1 text-xs">
-                <div class="grid grid-cols-2 gap-2">
-                    <div class="bg-gray-800 p-2 rounded border border-gray-700">
-                        <label class="block text-[10px] text-gray-400 mb-1">手番</label>
-                        <select id="setup-turn" class="w-full bg-gray-900 border border-gray-600 rounded px-1 py-0.5 text-gray-200 outline-none"><option value="w">白 (White)</option><option value="b">黒 (Black)</option></select>
-                    </div>
-                    <div class="bg-gray-800 p-2 rounded border border-gray-700">
-                        <label class="block text-[10px] text-gray-400 mb-1">アンパッサン対象マス</label>
-                        <input type="text" id="setup-ep" value="-" class="w-full bg-gray-900 border border-gray-600 rounded px-1 py-0.5 text-gray-200 outline-none placeholder-gray-600" placeholder="例: e3 または -">
-                    </div>
+    <!-- 👇 修正: 画面外側のコンテナ(inset-0)をスクロール可能にし、小さい画面でも下まで見えるようにしました -->
+    <div id="modal-setup" class="hidden fixed inset-0 bg-black/80 z-50 overflow-y-auto backdrop-blur-sm">
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="bg-darkpanel rounded-2xl p-4 w-full max-w-sm border border-gray-600 shadow-2xl flex flex-col">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="text-sm font-bold text-gray-200">🧩 盤面エディタ</h3>
+                    <button onclick="closeSetupModal()" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
                 </div>
                 
-                <div class="bg-gray-800 p-2 rounded border border-gray-700">
-                    <label class="block text-[10px] text-gray-400 mb-1">キャスリング権</label>
-                    <div class="flex gap-3 text-[10px] text-gray-300">
-                        <label class="flex items-center gap-1"><input type="checkbox" id="setup-wk" checked> 白K側</label>
-                        <label class="flex items-center gap-1"><input type="checkbox" id="setup-wq" checked> 白Q側</label>
-                        <label class="flex items-center gap-1"><input type="checkbox" id="setup-bk" checked> 黒K側</label>
-                        <label class="flex items-center gap-1"><input type="checkbox" id="setup-bq" checked> 黒Q側</label>
+                <!-- ドラッグ＆ドロップ用ボード -->
+                <div id="setup-board" class="w-full aspect-square border border-gray-700 mx-auto rounded overflow-hidden"></div>
+                
+                <!-- 内部のスクロール制限をなくし、自然に縦に伸びるように調整 -->
+                <div class="mt-3 space-y-2 text-xs">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-gray-800 p-2 rounded border border-gray-700">
+                            <label class="block text-[10px] text-gray-400 mb-1">手番</label>
+                            <select id="setup-turn" class="w-full bg-gray-900 border border-gray-600 rounded px-1 py-0.5 text-gray-200 outline-none"><option value="w">白 (White)</option><option value="b">黒 (Black)</option></select>
+                        </div>
+                        <div class="bg-gray-800 p-2 rounded border border-gray-700">
+                            <label class="block text-[10px] text-gray-400 mb-1">アンパッサン対象マス</label>
+                            <input type="text" id="setup-ep" value="-" class="w-full bg-gray-900 border border-gray-600 rounded px-1 py-0.5 text-gray-200 outline-none placeholder-gray-600" placeholder="例: e3 または -">
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800 p-2 rounded border border-gray-700">
+                        <label class="block text-[10px] text-gray-400 mb-1">キャスリング権</label>
+                        <div class="flex gap-3 text-[10px] text-gray-300">
+                            <label class="flex items-center gap-1"><input type="checkbox" id="setup-wk" checked> 白K側</label>
+                            <label class="flex items-center gap-1"><input type="checkbox" id="setup-wq" checked> 白Q側</label>
+                            <label class="flex items-center gap-1"><input type="checkbox" id="setup-bk" checked> 黒K側</label>
+                            <label class="flex items-center gap-1"><input type="checkbox" id="setup-bq" checked> 黒Q側</label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-gray-800 p-2 rounded border border-gray-700">
+                            <label class="block text-[10px] text-gray-400 mb-1" title="ポーン移動やキャプチャがない半手数">50手ルール(Halfmove)</label>
+                            <input type="number" id="setup-half" value="0" min="0" class="w-full bg-gray-900 border border-gray-600 rounded px-1 py-0.5 text-gray-200 outline-none">
+                        </div>
+                        <div class="bg-gray-800 p-2 rounded border border-gray-700">
+                            <label class="block text-[10px] text-gray-400 mb-1" title="現在の何手目か">手数(Fullmove)</label>
+                            <input type="number" id="setup-full" value="1" min="1" class="w-full bg-gray-900 border border-gray-600 rounded px-1 py-0.5 text-gray-200 outline-none">
+                        </div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2">
-                    <div class="bg-gray-800 p-2 rounded border border-gray-700">
-                        <label class="block text-[10px] text-gray-400 mb-1" title="ポーン移動やキャプチャがない半手数">50手ルール(Halfmove)</label>
-                        <input type="number" id="setup-half" value="0" min="0" class="w-full bg-gray-900 border border-gray-600 rounded px-1 py-0.5 text-gray-200 outline-none">
-                    </div>
-                    <div class="bg-gray-800 p-2 rounded border border-gray-700">
-                        <label class="block text-[10px] text-gray-400 mb-1" title="現在の何手目か">手数(Fullmove)</label>
-                        <input type="number" id="setup-full" value="1" min="1" class="w-full bg-gray-900 border border-gray-600 rounded px-1 py-0.5 text-gray-200 outline-none">
-                    </div>
+                <div class="flex gap-2 mt-4 pt-3 border-t border-gray-700">
+                    <button onclick="clearSetupBoard()" class="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-gray-300 rounded shadow text-xs font-bold">クリア</button>
+                    <button onclick="resetSetupBoard()" class="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-gray-300 rounded shadow text-xs font-bold">初期配置</button>
+                    <button onclick="applySetupBoard()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded shadow-lg text-xs font-bold transition">この盤面で開始</button>
                 </div>
-            </div>
-
-            <div class="flex gap-2 mt-4 pt-3 border-t border-gray-700">
-                <button onclick="clearSetupBoard()" class="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-gray-300 rounded shadow text-xs font-bold">クリア</button>
-                <button onclick="resetSetupBoard()" class="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-gray-300 rounded shadow text-xs font-bold">初期配置</button>
-                <button onclick="applySetupBoard()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded shadow-lg text-xs font-bold transition">この盤面で開始</button>
             </div>
         </div>
     </div>
@@ -596,37 +600,51 @@
 
         // --- 形勢ゲージ＆候補手のUI更新 ---
         
-        // 👇 修正: function から window.〜 = function() に変更
         window.updateEvalBarUI = function(scoreCp) {
             const evalEl = document.getElementById('eval-score');
             const barFill = document.getElementById('eval-bar-fill');
             
-            // スコア表示
-            let displayScore = scoreCp / 100;
+            // 👇 修正: 自分が黒番(後手)の場合は、スコアのプラスマイナスを逆転させる（自分視点にする）
+            let playerScoreCp = myColor === 'black' ? -scoreCp : scoreCp;
+            let displayScore = playerScoreCp / 100;
+            
+            // スコア表示 (自分が有利なら＋、不利なら－)
             if (displayScore > 0) evalEl.innerHTML = `<span class="text-emerald-400">+${displayScore.toFixed(2)}</span>`;
             else if (displayScore < 0) evalEl.innerHTML = `<span class="text-red-400">${displayScore.toFixed(2)}</span>`;
             else evalEl.innerHTML = `<span class="text-gray-400">0.00</span>`;
             
-            // バーの高さ計算 (白視点。+5で白Max、-5で黒Maxとする)
+            // バーの高さ計算 (自分の優勢度合い。100%が自分の完全勝利)
             let winProb = 50 + (displayScore * 10);
             if (winProb > 100) winProb = 100;
             if (winProb < 0) winProb = 0;
             
             barFill.style.height = `${winProb}%`;
-            if (winProb > 55) barFill.style.backgroundColor = '#f8fafc'; // 白優勢
-            else if (winProb < 45) barFill.style.backgroundColor = '#0f172a'; // 黒優勢
+            // 👇 修正: 自分が有利な時(winProb>55)は白っぽく、不利な時(winProb<45)は黒っぽくする
+            if (winProb > 55) barFill.style.backgroundColor = '#f8fafc'; // 自分優勢
+            else if (winProb < 45) barFill.style.backgroundColor = '#0f172a'; // 相手優勢
             else barFill.style.backgroundColor = '#94a3b8'; // 互角
         };
-
-        // 👇 修正: function から window.〜 = function() に変更
+        
         window.updateCandidatesUI = function() {
             const listEl = document.getElementById('candidates-list');
             listEl.innerHTML = '';
             for (let i = 0; i < 3; i++) {
                 const cand = currentCandidates[i];
                 if (cand) {
-                    let dispScore = cand.type === 'mate' ? `M${cand.score}` : (cand.score > 0 ? `+${(cand.score/100).toFixed(2)}` : (cand.score/100).toFixed(2));
-                    let colorClass = cand.score > 50 ? 'text-emerald-400' : (cand.score < -50 ? 'text-red-400' : 'text-gray-300');
+                    // 👇 修正: 候補手のスコアも自分視点に逆転させる
+                    let playerScoreCp = myColor === 'black' ? -cand.score : cand.score;
+                    
+                    let dispScore = '';
+                    if (cand.type === 'mate') {
+                        // メイトの場合(M3など)も、自分が勝つなら＋、負けるなら－をつける
+                        dispScore = playerScoreCp > 0 ? `+M${Math.abs(playerScoreCp)}` : `-M${Math.abs(playerScoreCp)}`;
+                    } else {
+                        dispScore = playerScoreCp > 0 ? `+${(playerScoreCp/100).toFixed(2)}` : (playerScoreCp/100).toFixed(2);
+                    }
+
+                    // 色の判定も自分視点に変更
+                    let colorClass = playerScoreCp > 50 ? 'text-emerald-400' : (playerScoreCp < -50 ? 'text-red-400' : 'text-gray-300');
+                    
                     listEl.innerHTML += `<div class="flex justify-between items-center bg-gray-800/80 px-2 py-1 rounded border border-gray-700 text-xs font-mono"><span class="text-gray-400">${i+1}. <span class="text-indigo-300 font-bold ml-1">${cand.move}</span></span><span class="${colorClass}">${dispScore}</span></div>`;
                 } else {
                     listEl.innerHTML += `<div class="flex justify-between items-center bg-gray-800/30 px-2 py-1 rounded border border-gray-700/50 text-xs"><span class="text-gray-600">${i+1}. -</span><span class="text-gray-600">-</span></div>`;
